@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/concurrency_bench?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&rewriteBatchedStatements=true}
+    username: ${DB_USERNAME:bench}
+    password: ${DB_PASSWORD:bench}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:64}
+      minimum-idle: 16
+      connection-timeout: 30000
+  sql:
+    init:
+      mode: always
+
+reservation:
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    wait-time-ms: 15000
+    lease-time-ms: 10000
